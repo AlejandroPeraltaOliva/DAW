@@ -1,0 +1,34 @@
+<!-- Contenido de: src/app/home/home.page.html -->
+
+<!-- La cabecera principal, visible en la parte superior de la pantalla -->
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Lista de Libros
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Esta segunda cabecera crea el efecto de título grande que se encoge al hacer scroll -->
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Biblioteca</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Directiva *ngIf: este div solo existirá en el DOM si la condición es verdadera -->
+  <div *ngIf="listaDeLibros.length === 0" class="mensaje-vacio">
+    <p>Malas noticias</p>
+    <p>Por ahora no tenemos ningun libro.</p>
+  </div>
+
+  <!-- 
+    Directiva *ngFor: este es el bucle. 
+    - Por cada objeto 'tarea' que haya en el array 'listaDeTareas'...
+    - ...Angular creará una instancia de nuestro componente <app-task-item>.
+  -->
+  <app-task-item
+    *ngFor="let libroItem of listaDeLibros"
+    [libro]="libroItem">
+  </app-task-item>
