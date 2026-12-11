@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 2 - Modelo de Cajas</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Punto 6 - Centrar el contenedor principal: margin: 0 auto con ancho máximo controlado */
+    .contenedor-principal {
+      max-width: 900px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Punto 1 - Tres tarjetas con contenido diferente (ver HTML abajo) */
+    /* Punto 2 - Dimensiones: ancho fijo de 300px */
+    /* Punto 3 - Rellenos y márgenes: padding de 20px y margen vertical de 18px */
+    /* Punto 5 - Bordes y esquinas redondeadas: border de 4px y border-radius de 10px */
+    .caja {
+      width: 300px;
+      padding: 20px;
+      margin: 18px auto;
+      border: 4px solid #0284c7;
+      border-radius: 10px;
+      background-color: #e0f2fe;
+    }
+
+    /* Punto 4 - Comparar content-box y border-box:
+       En content-box, width (300px) + padding izq/der (20+20) + border izq/der (4+4) = 348px reales */
+    .caja-content {
+      box-sizing: content-box;
+      border-color: #dc2626;
+      background-color: #fee2e2;
+    }
+
+    /* Punto 4 - Comparar content-box y border-box:
+       En border-box, el ancho total calculado es exactamente 300px (incluye padding y border) */
+    .caja-border {
+      box-sizing: border-box;
+      border-color: #16a34a;
+      background-color: #dcfce7;
+    }
+
+    /* Punto 1, Punto 2, Punto 3 y Punto 5 aplicadas a la tercera tarjeta */
+    .caja-extra {
+      box-sizing: border-box;
+      width: 360px;
+      padding: 16px 24px;
+      margin: 20px auto 0;
+      border: 2px dashed #7c3aed;
+      border-radius: 16px;
+      background-color: #f3e8ff;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor-principal">
+    <h1>Laboratorio del Modelo de Cajas</h1>
+
+    <!-- Punto 1 - Tarjeta 1 de 3 con contenido distinto -->
+    <article class="caja caja-content">
+      <h2>Tarjeta 1: content-box</h2>
+      <p>Con <code>width: 300px</code>, <code>padding: 20px</code> y <code>border: 4px</code>, ocupa <strong>348px</strong> de ancho total.</p>
+    </article>
+
+    <!-- Punto 1 - Tarjeta 2 de 3 con contenido distinto -->
+    <article class="caja caja-border">
+      <h2>Tarjeta 2: border-box</h2>
+      <p>Con los mismos valores y <code>box-sizing: border-box</code>, su ancho total se ajusta exactamente a <strong>300px</strong>.</p>
+    </article>
+
+    <!-- Punto 1 - Tarjeta 3 de 3 con contenido distinto -->
+    <article class="caja caja-extra">
+      <h2>Tarjeta 3: Bordes y márgenes</h2>
+      <p>Ejemplo con borde discontinuo, mayor radio de esquina y separación superior e inferior controlada.</p>
+    </article>
+  </div>
+</body>
+</html>

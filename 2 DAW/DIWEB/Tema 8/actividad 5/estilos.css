@@ -1,0 +1,99 @@
+:root {
+  --color-principal: #263746;
+  --color-secundario: #fca311;
+  --color-fondo: #f2f2f2;
+  --espaciado: 20px;
+}
+
+/* Añadido: reinicio global a border-box para evitar desbordamientos en el modelo de cajas */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--color-fondo);
+  margin: 0;
+  color: #333;
+}
+
+header {
+  background-color: var(--color-principal);
+  color: white;
+  /* Corrección: eliminado el espacio entre 'var' y '(' y añadidos los dos guiones '--' en la variable */
+  padding: var(--espaciado);
+  text-align: center;
+}
+
+header h1 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+main {
+  width: 90%;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+
+.servicios {
+  background-color: white;
+  /* Mejora: reutilizada la variable --espaciado para mantener coherencia visual */
+  padding: var(--espaciado);
+  /* Corrección: aplicado Flexbox con gap para alinear las 3 tarjetas en una misma fila sin desbordar */
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaciado);
+}
+
+.tarjeta {
+  /* Corrección: sustituido 'content-box' por 'border-box' y eliminada la llave '}' mal cerrada que rompía la sintaxis CSS */
+  box-sizing: border-box;
+  /* Corrección: reemplazado 'inline-block' y 'width: 30%' con márgenes fijos por reparto equitativo con flex: 1 */
+  flex: 1;
+  padding: var(--espaciado);
+  border: 1px solid #ccc;
+  margin: 0;
+}
+
+.precio {
+  display: block;
+  /* Corrección: se mantiene el color corporativo secundario tras eliminar la regla duplicada .precio { color: green; } al final del archivo */
+  color: var(--color-secundario);
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.contacto {
+  background-color: white;
+  /* Mejora: reutilizada la variable --espaciado */
+  padding: var(--espaciado);
+  margin-top: 30px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background-color: var(--color-principal);
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--color-secundario);
+}
+
+footer {
+  background-color: var(--color-principal);
+  color: white;
+  text-align: center;
+  padding: 15px;
+}

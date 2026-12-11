@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 3 - Posicionamiento</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+    }
+
+    /* Contenedor padre con position: relative para anclar elementos posicionados en absoluto */
+    .producto-card {
+      position: relative;
+      width: 320px;
+      background-color: #ffffff;
+      border-radius: 14px;
+      overflow: visible;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      padding-bottom: 1.25rem;
+    }
+
+    /* Punto 4 - Etiqueta «Oferta» en la esquina superior derecha usando position: absolute y z-index */
+    .badge-oferta {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      z-index: 20;
+      background-color: #e11d48;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.35);
+    }
+
+    /* Punto 1 - Imagen o zona visual del producto con position: relative */
+    .zona-visual {
+      position: relative;
+      height: 180px;
+      background: linear-gradient(135deg, #1d4ed8, #38bdf8);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    /* Punto 6 - Elemento superpuesto sobre otro (cruza el borde inferior de .zona-visual hacia .contenido) */
+    .tag-flotante {
+      position: absolute;
+      bottom: -14px;
+      left: 16px;
+      z-index: 10;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .contenido {
+      padding: 1.5rem 1.25rem 0;
+    }
+
+    /* Punto 2 - Nombre y descripción del producto */
+    .contenido h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.25rem;
+    }
+
+    .contenido p {
+      margin: 0 0 1rem;
+      color: #475569;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    /* Punto 3 - Precio del producto */
+    .precio {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 1rem;
+    }
+
+    /* Punto 5 - Botón de acción */
+    .btn-comprar {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-comprar:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <article class="producto-card">
+    <!-- Punto 4 - Etiqueta «Oferta» -->
+    <span class="badge-oferta">Oferta</span>
+
+    <!-- Punto 1 - Zona visual del producto y Punto 6 - elemento superpuesto -->
+    <div class="zona-visual">
+      <span>Auriculares Studio Pro</span>
+      <span class="tag-flotante">Envío 24h</span>
+    </div>
+
+    <div class="contenido">
+      <!-- Punto 2 - Nombre y descripción -->
+      <h2>Auriculares Studio Pro</h2>
+      <p>Cancelación activa de ruido, 35 horas de batería y conexión multipunto de baja latencia.</p>
+      <!-- Punto 3 - Precio -->
+      <div class="precio">79,99 €</div>
+      <!-- Punto 5 - Botón de acción -->
+      <button type="button" class="btn-comprar">Añadir al carrito</button>
+    </div>
+  </article>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 4 - Menú y Formulario</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+
+    nav {
+      background-color: #0f172a;
+      padding: 0 1.5rem;
+    }
+
+    /* Punto 1 - Menú horizontal a partir de una lista (display: flex) */
+    /* Punto 2 - Eliminar las viñetas (list-style: none) */
+    .menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Punto 3 - Aplicar márgenes y rellenos a los enlaces del menú */
+    .menu li a {
+      display: block;
+      padding: 1rem 1.25rem;
+      margin: 0.25rem 0;
+      color: #e2e8f0;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Punto 4 - Personalizar estados de los enlaces (:link, :visited, :hover, :active) */
+    .menu li a:link {
+      color: #e2e8f0;
+    }
+
+    .menu li a:visited {
+      color: #cbd5e1;
+    }
+
+    .menu li a:hover {
+      background-color: #1e293b;
+      color: #38bdf8;
+    }
+
+    .menu li a:active {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    /* Punto 5 - Contenedor del formulario de contacto */
+    .contenedor-form {
+      max-width: 520px;
+      margin: 2.5rem auto;
+      background-color: #ffffff;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .contenedor-form h1 {
+      margin-top: 0;
+      margin-bottom: 1.25rem;
+      font-size: 1.5rem;
+    }
+
+    .campo {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Punto 6 - Estilos aplicados a los campos de texto y área de mensaje */
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    /* Punto 7 - Estado :focus en los campos al recibir foco */
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Punto 7 - Estado :disabled en campos o botones deshabilitados */
+    input:disabled,
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      background-color: #e2e8f0;
+      color: #64748b;
+    }
+
+    .check-grupo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .check-grupo label {
+      margin: 0;
+      font-weight: normal;
+    }
+
+    /* Punto 7 - Estado :checked para resaltar la etiqueta cuando la casilla está marcada */
+    input[type="checkbox"]:checked + label {
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    /* Punto 6 - Estilos aplicados al botón de envío */
+    button[type="submit"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover:not(:disabled) {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul class="menu">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- Punto 5 - Formulario de contacto -->
+  <section class="contenedor-form" id="contacto">
+    <h1>Contacto</h1>
+    <form>
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+      </div>
+
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" name="correo" placeholder="nombre@ejemplo.com" required>
+      </div>
+
+      <div class="campo">
+        <label for="codigo">Código promocional (no disponible)</label>
+        <input type="text" id="codigo" name="codigo" value="SIN-CUPON" disabled>
+      </div>
+
+      <div class="campo">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu consulta..."></textarea>
+      </div>
+
+      <div class="check-grupo">
+        <input type="checkbox" id="acepto" name="acepto" required>
+        <label for="acepto">Acepto la política de privacidad</label>
+      </div>
+
+      <button type="submit">Enviar mensaje</button>
+    </form>
+  </section>
+</body>
+</html>
