@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Numeros</title>
+</head>
+<body onload =numeros()> <!--Cargamos la función para que se active cuando carguemos la pagina-->
+
+</body>
+</html>
+
+<script>
+    // Creamos la función en la que vamos a trabajar con el script
+    function numeros() {
+        // Creamos las dos variables con las que vamos a trabajar
+        var mensaje;
+        var opcion = prompt("¿Cúantos hijos tienes?");
+
+        // Tambien creamos el condicional para que la pagina sepa que debe responder en cada situación
+        if (opcion == null || opcion == "") {
+            mensaje = "Has introducido un valor no admitido"
+        } else {
+            mensaje = "Numero de hijos " + opcion;
+        }
+        // Por ultimo mostramos la alerta por pantalla
+        alert(mensaje);
+    }
+</script>

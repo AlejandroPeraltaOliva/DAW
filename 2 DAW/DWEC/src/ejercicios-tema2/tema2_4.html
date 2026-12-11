@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4</title>
+</head>
+<body>
+
+
+
+<script>
+    let sueldo = Number(prompt("Introduce el sueldo:"));
+    let antiguedad = Number(prompt("Introduce la antigüedad en años:"));
+
+    let prima = 0;
+
+    if (antiguedad >= 10) {
+
+        if (sueldo < 750) {
+            prima = sueldo * 0.10;
+        } else {
+            prima = sueldo * 0.05;
+        }
+
+    } else {
+        prima = 0;
+    }
+
+    let sueldoFinal = sueldo + prima;
+
+    alert(
+        "Sueldo: " + sueldo.toFixed(2) + " €\n" +
+        "Prima: " + prima.toFixed(2) + " €\n" +
+        "Sueldo final: " + sueldoFinal.toFixed(2) + " €"
+    );
+</script>
+
+</body>
+</html>

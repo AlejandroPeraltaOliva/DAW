@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5</title>
+</head>
+<body>
+<script>
+    let numero1 = Number(prompt("Introduce el primer número:"));
+    let numero2 = Number(prompt("Introduce el segundo número:"));
+    let numero3 = Number(prompt("Introduce el tercer número:"));
+
+    let numeros = [numero1, numero2, numero3];
+
+    numeros.sort(function(a, b) {
+        return a - b;
+    });
+
+    alert(
+        "Números ordenados:\n" +
+        numeros[0] + " - " +
+        numeros[1] + " - " +
+        numeros[2]
+    );
+</script>
+</body>
+</html>
+

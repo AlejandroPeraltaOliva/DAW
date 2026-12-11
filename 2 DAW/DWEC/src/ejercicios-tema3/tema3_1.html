@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1</title>
+</head>
+<body onload=iniciarPrograma()>
+
+<script>
+    function iniciarPrograma() {
+
+        let opcion; // Declaramos la variable que cambiara en función de la opción del menu que elijamos
+        let figuraElegida; // Aquí guardaremos la figura que hemos elegido
+        let medidas;
+        let volumen;
+        let area;
+
+        // Creamos un bucle infinito por el cual navegaremos en forma de menu
+        do {
+            opcion = parseFloat(prompt("Elige una opción \n" +
+                "1. Elija entre cubo, esfera o cilindro \n" +
+                "2. Introduzca los valores de las variables \n" +
+                "3. Cálculo de volumen \n" +
+                "4. Cálculo de área \n" +
+                "5. Finalizar"));
+
+            switch (opcion) {
+                case 1:
+                    // Llamar a la función para elegir una figura
+                    figuraElegida = elegirFigura();
+                    break;
+                case 2:
+                    // LLamar a la función para pedir los datos
+                    medidas = pedirDatos(figuraElegida);
+                    break;
+                case 3:
+                    // LLamar a la función para calcular el volumen
+                    volumen = calcularVolumen(figuraElegida, medidas);
+                    alert(" El resultado es: " + volumen);
+                    break;
+                case 4:
+                    // LLamar a la función para calcular el área
+                    area = calcularAreas(figuraElegida, medidas);
+                    alert(" El resultado es: " + area);
+                    break;
+                case 5:
+                    alert("Programa finalizado");
+                    break;
+                default:
+                    alert("Opción no válida.");
+            }
+
+        } while (opcion !== 5);
+
+        function elegirFigura() {
+            // Creamos el prompt para elegir la figura
+            let figura = parseFloat(prompt("Elegir entre: \n" +
+                "1. Cubo \n" +
+                "2. Esfera \n" +
+                "3. Cilindro \n"));
+            // Devolvemos el valor que hemos elegido
+            return figura;
+        }
+
+        function pedirDatos(figura) {
+            // Creamos los prompts con los cuales vamos a almacenar los datos
+            switch (figura) {
+                case 1:
+                    let cubo = parseFloat(prompt("Dame el valor de los lados del cubo: "));
+                    return cubo;
+                    break;
+                case 2:
+                    let esfera = parseFloat(prompt("Dame el valor del radio de la esfera: "));
+                    return esfera;
+                    break;
+                case 3:
+                    let cilindro_radio = parseFloat(prompt("Dame el valor del radio del cilindro: "));
+                    let cilindro_altura = parseFloat(prompt("Dame el valor de la altura del cilindro: "));
+                    return [cilindro_radio, cilindro_altura];
+                    break;
+            }
+        }
+
+        function calcularVolumen(figura, datos) {
+            // Vamos a crear los calculos necesarios para hacer el volumen con los datos recibidos.
+            switch (figura) {
+                case 1:
+                    let volumen_cubo = Math.pow(datos, 3); // Con el .pow podemos elevar a potencias la variable que queramos por el numero que queramoas
+                    return volumen_cubo;
+                    break;
+                case 2:
+                    /*
+                     Ponemos la división en un parentesis para que nos salga el numero ya resuelto.
+                     usamos MATH.PI para no tener que crear otra variable con el número de pi
+                     */
+                    let volumen_esfera = (4 / 3) * Math.PI * Math.pow(datos, 3);
+                    return volumen_esfera;
+                    break;
+                case 3:
+                    let cilindro_radio = datos[0];
+                    let cilindro_altura = datos[1];
+                    let volumen_cilindro = Math.PI * Math.pow(cilindro_radio, 2) * cilindro_altura;
+                    return volumen_cilindro;
+                    break;
+            }
+        }
+
+        function  calcularAreas(figura, datos) {
+            switch (figura) {
+                case 1:
+                    let area_cubo = 6 * Math.pow(datos, 2);
+                    return area_cubo;
+                    break;
+                case 2:
+                    let area_esfera = 4 * Math.PI * Math.pow(datos, 2);
+                    return area_esfera;
+                    break;
+                case 3:
+                    let cilindro_radio = datos[0];
+                    let cilindro_altura = datos[1];
+                    let area_cilindro = 2 * Math.PI * cilindro_radio * (cilindro_altura + cilindro_radio);
+                    return area_cilindro;
+                    break;
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
